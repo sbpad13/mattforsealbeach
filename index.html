@@ -362,10 +362,91 @@
   .scrollcue{bottom:max(var(--cue-min), calc(38px + 100vw * 0.045413 - 14px));transform:translate(-50%,100%);--cue-min:73px;}
   @media(max-width:1024px){.scrollcue .dot{height:16px;} .scrollcue{--cue-min:63px;}}
   @media(max-width:700px){.scrollcue{bottom:max(var(--cue-min), calc(18px + 100vw * 0.045413));padding:2px 10px;--cue-min:40px;} .scrollcue .dot{height:10px;}}
+  /* Donate button: top-left of the nav bar, opposite the menu button (placeholder link until the committee + Anedot page exist) */
+  .nav .row{position:relative;}
+  .nav-donate{position:absolute;left:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:6px;background:var(--teal);color:var(--sand);font-family:var(--fbody);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:background .15s,transform .12s;}
+  .nav-donate:hover{background:var(--m-red);color:var(--sand);}
+  .nav-donate:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+  @media(min-width:861px){.nav .row{position:static;} .nav-donate{left:24px;top:auto;transform:none;margin-top:-1px;}}
+  /* one Donate size everywhere: 42px tall, same as the menu button */
+  .nav-donate{height:42px;padding:0 18px;}
+  /* small screens: keep the nav bar (Donate + menu) pinned under the banner while scrolling, like desktop */
+  @media(max-width:860px){.nav{position:sticky;top:0;}}
+  /* menu links land with the section label ~24px below the pinned bar (bar = banner + 67px nav; minus the section top padding) */
+  main section[id], #yardsign{scroll-margin-top:calc(var(--bh, 0px) + 91px - clamp(56px, 6vw, 80px));}
+  /* dropdown unrolls from the bottom edge of the menu bar instead of sliding down from behind the banner */
+  .mobile-menu{transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .32s cubic-bezier(.4,0,.2,1),visibility .32s;}
+  .mobile-menu.open{transform:none;clip-path:inset(0 0 -60px 0);}
+  /* menu button matches the Donate button (both states: lines and X) */
+  .menu-toggle{background:var(--teal);border:0;transition:background .15s;}
+  @media(hover:hover){.menu-toggle:hover{background:var(--m-red);}}
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{border-top-color:var(--sand);}
+  .menu-toggle[aria-expanded="true"] span{border-top-color:transparent;}
+  /* menu titles: same hover as the Where I stand card titles (text turns teal) */
+  .nav-links a:hover{color:var(--teal);}
+  @media(hover:hover){.mobile-menu a{transition:color .15s;} .mobile-menu a:hover{color:var(--teal);}}
+  /* dropdown items use the desktop menu style (Barlow 600, caps, .05em), a touch larger for tapping; left edge lines up with Donate */
+  .mobile-menu a{font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:rgb(var(--c-fgdim));padding:13px 22px;}
+  /* ONE hover system for every clickable control: terracotta + 1px lift, 0.15s; press-down on click/tap; teal focus ring; no hover on touch screens */
+  body .nav-donate,body .menu-toggle,body .csocial a,body .crow .cic,body .signrow .signbtn{transition:background .15s,color .15s,transform .15s,box-shadow .15s;}
+  body .crow,body .crow:hover{transform:none;}
+  @media(hover:hover){
+    body .nav-donate:hover{background:var(--m-red);color:var(--sand);transform:translateY(-1px);}
+    body .menu-toggle:hover{background:var(--m-red);transform:translateY(-1px);}
+    body .crow:hover .cic{background:var(--m-red);color:var(--sand);transform:translateY(-1px);}
+    body .csocial a:hover{background:var(--m-red);color:var(--sand);transform:translateY(-1px);}
+    body .signrow .signbtn:hover{background:var(--m-red);color:var(--sand);transform:translateY(-1px);}
+  }
+  @media(hover:none){
+    body .nav-donate:hover{background:var(--teal);color:var(--sand);}
+    body .menu-toggle:hover{background:var(--teal);}
+    body .crow:hover .cic{background:rgb(var(--c-panelteal));color:rgb(var(--c-ondark));transform:none;}
+    body .csocial a:hover{background:rgb(var(--c-panelteal));color:rgb(var(--c-ondark));transform:none;}
+    body .signrow .signbtn:hover{background:var(--sand);color:var(--teal-d);transform:none;box-shadow:0 6px 16px -10px rgba(0,0,0,.5);}
+  }
+  body .nav-donate:active,body .menu-toggle:active,body .csocial a:active,body .signrow .signbtn:active,body .crow:active .cic{transform:translateY(1px) scale(.98);}
+  body .crow:focus-visible,body .csocial a:focus-visible,body .menu-toggle:focus-visible,body .nav-donate:focus-visible,body .signrow .signbtn:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+  body .signcard .signbtn:focus-visible,body .signcard a:focus-visible{outline-color:var(--sand);}
+  @media(min-width:861px){body .nav-donate:active{transform:translateY(1px) scale(.98);}}
+  @media(max-width:860px){
+    @media(hover:hover){body .nav-donate:hover{transform:translateY(calc(-50% - 1px));}}
+    body .nav-donate:active{transform:translateY(calc(-50% + 1px)) scale(.98);}
+  }
+  /* keyboard focus on menu text links: same teal ring as every other control */
+  body .nav-links a:focus-visible,body .mobile-menu a:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px;}
+  body .mobile-menu a:focus-visible{outline-offset:-3px;}
+  /* bar + dropdown use the design system's raised-band colour (sand2) so they read as a surface above the ground, day and night */
+  body .nav{background:rgba(var(--c-bg2),.9);}
+  /* no grey hairline under the bar: the raised colour + a soft shadow separate it from the hero instead */
+  body .nav{border-bottom:0;box-shadow:none;}
+  body .nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,0));pointer-events:none;}
+  body .mobile-menu{background:rgb(var(--c-bg2));}
+  @media(max-width:860px){body .nav{background:rgb(var(--c-bg2));}}
+  /* contact card: every band sits evenly between its divider lines (12px above + below), card edges 24px top and bottom */
+  body .contact{padding-bottom:24px;}
+  body .contact h4{padding-bottom:7px;}
+  body .crow{padding:11px 0 12px;}
+  body .csocial{margin-top:0;padding-top:11px;}
+  /* Submit matches the Donate button (caps, 13px, .05em, 600, 42px tall, 6px corners); keeps its cream fill because it sits on the teal panel */
+  body .signrow .signbtn{height:42px;padding:0 18px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;box-shadow:none;}
+  @media(hover:none){body .signrow .signbtn:hover{box-shadow:none;}}
+  /* at night the panel goes dark, so Submit takes the exact Donate colours (mint fill, dark text) */
+  html.is-night body .signrow .signbtn{background:var(--teal);color:var(--sand);}
+  @media(hover:none){html.is-night body .signrow .signbtn:hover{background:var(--teal);color:var(--sand);}}
+  @media(hover:hover){html.is-night body .signrow .signbtn:hover{background:var(--m-red);color:var(--sand);transform:translateY(-1px);}}
+  body .signrow input[type="email"]{height:42px;box-sizing:border-box;padding-top:0;padding-bottom:0;}
+  /* desktop: Contact card uses the same side inset as the yard-sign card (36px) */
+  @media(min-width:861px){body .contact{padding-left:35px;padding-right:35px;}}
+  /* desktop: both cards 36px from edge to content on all four sides (measured to the letters/icons) */
+  /* no outline on the Contact card: none of the other cards (yard sign, vote panel) have one; its own fill sets it apart; padding +1px replaces the removed 1px border */
+  body .contact{border:0;}
+  @media(min-width:861px){body .contact{padding:24px 36px 36px;}}
+  @media(min-width:861px){body .contact{padding-top:24px;padding-bottom:36px;padding-left:36px;padding-right:36px;} body .signcard{padding-top:30px;padding-bottom:36px;}}
+  /* desktop: Election Day panel uses the same 36px inset as the two cards above (measured to the letters) */
+  @media(min-width:861px){body .vote{padding:23px 36px 24px;}}
   a.evt{display:block;text-decoration:none;color:#fdf6e6;cursor:pointer;}
   a.evt:hover{filter:brightness(.93);}
   a.evt:focus-visible{outline:3px solid #fdf6e6;outline-offset:-6px;}
-  .evt-play::before{content:"";display:inline-block;width:0;height:0;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-right:.5em;vertical-align:1px;}
   #runoffvid{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;}
   #runoffvid[open]{display:flex;align-items:center;justify-content:center;}
   #runoffvid::backdrop{background:rgba(24,30,28,.82);backdrop-filter:blur(5px);}
@@ -774,12 +855,12 @@
         <div class="contact">
           <h4>Contact Matthew Terry</h4>
           <a class="crow" href="mailto:matt@mattforsealbeach.com"><span class="cic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span class="cmeta"><span class="cval">matt@mattforsealbeach.com</span></span></a>
-          <a class="crow" href="tel:+15625524418"><span class="cic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"></path></svg></span><span class="cmeta"><span class="cval">(562) 552-4418</span></span></a>
+          <a class="crow" href="tel:+15625524418"><span class="cic"><svg width="17" height="17" viewBox="-0.64 0.8 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"></path></svg></span><span class="cmeta"><span class="cval">(562) 552-4418</span></span></a>
           <div class="csocial">
             <span class="slbl">Follow</span>
             <a href="https://www.instagram.com/mattforsealbeach/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
-            <a href="https://www.facebook.com/mattforsealbeach" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.93.26-1.56 1.6-1.56h1.7V4.3c-.3-.04-1.3-.13-2.5-.13-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5V14h2.7v8h3.3z"></path></svg></a>
-            <a href="https://nextdoor.com/profile/01TkXhQH8swdCLTMF" target="_blank" rel="noopener" aria-label="Nextdoor" title="Nextdoor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19V8.5H3.8"></path><path d="M7 13a5 5 0 0 1 10 0v6"></path></svg></a>
+            <a href="https://www.facebook.com/mattforsealbeach" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="19" height="19" viewBox="0.15 1.09 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.93.26-1.56 1.6-1.56h1.7V4.3c-.3-.04-1.3-.13-2.5-.13-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5V14h2.7v8h3.3z"></path></svg></a>
+            <a href="https://nextdoor.com/profile/01TkXhQH8swdCLTMF" target="_blank" rel="noopener" aria-label="Nextdoor" title="Nextdoor"><svg width="18" height="18" viewBox="-1.6 1.5 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19V8.5H3.8"></path><path d="M7 13a5 5 0 0 1 10 0v6"></path></svg></a>
           </div>
         </div>
         <div class="vote">
