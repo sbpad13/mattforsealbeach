@@ -195,7 +195,7 @@
       }
       var VARIANTS = {
         A: { lobes: 13, rx: 27, ry: 24, apex: 16, forkY: 70, limbs: [-32, -11, 11, 32], len: 17, w: 1.45, baseW: 1.9, forkW: 1.4, seed: 0 },
-        B: { lobes: 12, rx: 22, ry: 28, apex: 12, forkY: 64, limbs: [-24, -8, 8, 24], len: 18, w: 1.4, baseW: 1.8, forkW: 1.3, seed: 1.3 },
+        B: { lobes: 12, rx: 22, ry: 22, apex: 12, forkY: 64, limbs: [-24, -8, 8, 24], len: 18, w: 1.4, baseW: 1.8, forkW: 1.3, seed: 1.3 },
         C: { lobes: 15, rx: 31, ry: 19, apex: 22, forkY: 73, limbs: [-38, -13, 13, 38], len: 16, w: 1.5, baseW: 2.0, forkW: 1.45, seed: 2.1 }
       };
       var cache = {};

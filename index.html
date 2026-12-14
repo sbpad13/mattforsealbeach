@@ -957,7 +957,7 @@
 </script>
 
 <script defer src="sketch-pano.js?v=2026-09-06"></script>
-<script defer src="pano-sign.js?v=2026-09-06"></script>
+<script defer src="pano-sign.js?v=2026-12-13"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   /* line-art comes from sketch-pano.js (the traced sketch) + pano-sign.js (sign render recipe) */
@@ -2032,5 +2032,28 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </dialog>
 <script>(function(){var b=document.getElementById('runoffBanner'),d=document.getElementById('runoffvid'),v=document.getElementById('runoffVideo');if(!b||!d||!v||!d.showModal)return;function open(play){if(!d.open)d.showModal();if(play){var p=v.play();if(p&&p.catch)p.catch(function(){});}}function close(){v.pause();if(d.open)d.close();}b.addEventListener('click',function(e){e.preventDefault();open(true);});d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('close',function(){v.pause();});if(location.hash==='#runoff')open(false);})();</script>
+<script>/* Trees knock out the buildings behind their canopies (matches the door hanger): an SVG mask on the building layers, synced to each canopy's draw-in. */
+(function(){var NS='http://www.w3.org/2000/svg',tries=0;
+function go(){var svg=document.getElementById('hero-pano');var trees=svg?[].slice.call(svg.querySelectorAll(':scope>[data-piece="tree"]')):[];var sil=svg&&svg.querySelector('#gSil_h');
+if(!svg||trees.length<1||!sil){if(++tries<200)setTimeout(go,50);return;}
+if(svg.querySelector('#treeKnockDefs_h'))return;
+var targets=[sil,svg.querySelector('#gGlow_h')].concat([].slice.call(svg.querySelectorAll('[data-piece$="_block"],[data-piece="bldg_detail"]'))).filter(Boolean);
+var defs=document.createElementNS(NS,'defs');defs.id='treeKnockDefs_h';svg.insertBefore(defs,svg.firstChild);
+var masks={},holes=[];
+function off(n){var m=/translate\(\s*(-?[\d.]+)(?:[ ,]+(-?[\d.]+))?\s*\)/.exec(n.getAttribute('transform')||'');return m?[parseFloat(m[1]),parseFloat(m[2]||0)]:[0,0];}
+targets.forEach(function(t){var o=off(t),k=o.join('_').replace(/[.-]/g,'m');
+ if(!masks[k]){var mk=document.createElementNS(NS,'mask');mk.id='treeKnock_'+k;mk.setAttribute('maskUnits','userSpaceOnUse');mk.setAttribute('maskContentUnits','userSpaceOnUse');
+  mk.setAttribute('x','-5000');mk.setAttribute('y','-5000');mk.setAttribute('width','12000');mk.setAttribute('height','12000');
+  var r=document.createElementNS(NS,'rect');r.setAttribute('x','-5000');r.setAttribute('y','-5000');r.setAttribute('width','12000');r.setAttribute('height','12000');r.setAttribute('style','fill:#fff;stroke:none;opacity:1');mk.appendChild(r);
+  trees.forEach(function(tr){var c=tr.querySelector('[data-piece="tree_canopy"]');if(!c)return;var g=document.createElementNS(NS,'g');g.setAttribute('transform','translate('+(-o[0])+' '+(-o[1])+') '+(tr.getAttribute('transform')||''));
+   var p=document.createElementNS(NS,'path');p.setAttribute('d',c.getAttribute('d'));p.setAttribute('style','fill:#000;stroke:none;opacity:1;fill-opacity:0');g.appendChild(p);mk.appendChild(g);holes.push({src:c,hole:p});});
+  defs.appendChild(mk);masks[k]=mk;}
+ t.setAttribute('mask','url(#treeKnock_'+k+')');});
+function sync(){for(var i=0;i<holes.length;i++){var c=holes[i].src,s=c.style,f=1;
+ if(s.opacity==='0')f=0;else{var da=parseFloat(s.strokeDasharray),doff=parseFloat(s.strokeDashoffset);if(da>0&&!isNaN(doff))f=Math.max(0,Math.min(1,1-Math.abs(doff)/da));}
+ var v=String(Math.round(f*100)/100);if(holes[i].v!==v){holes[i].v=v;holes[i].hole.style.fillOpacity=v;}}
+ requestAnimationFrame(sync);}
+sync();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
 </body>
 </html>
