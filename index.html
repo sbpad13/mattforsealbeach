@@ -881,7 +881,7 @@
 
 <footer>
   <div class="wrap">
-    <p class="fine">PAID FOR BY MATTHEW TERRY</p>
+    <p class="fine"><span style="white-space:nowrap">PAID FOR BY MATTHEW TERRY</span> <span style="white-space:nowrap">FOR SEAL BEACH CITY COUNCIL 2026</span></p>
   </div>
 </footer>
 
@@ -2054,6 +2054,24 @@ function sync(){for(var i=0;i<holes.length;i++){var c=holes[i].src,s=c.style,f=1
  var v=String(Math.round(f*100)/100);if(holes[i].v!==v){holes[i].v=v;holes[i].hole.style.fillOpacity=v;}}
  requestAnimationFrame(sync);}
 sync();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+<script>/* Canopy fill: its own tone (sage by day, deep green at night), following the page's day/night ink blend; fades in with each canopy's draw. */
+(function(){var NS='http://www.w3.org/2000/svg',DAY=[196,206,172],NIGHT=[38,64,47],tries=0;
+function hex(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function rgb(s){if(!s)return null;if(s[0]==='#')return hex(s);var m=s.match(/-?[\d.]+/g);return m?m.slice(0,3).map(Number):null;}
+function go(){var svg=document.getElementById('hero-pano');var trees=svg?[].slice.call(svg.querySelectorAll(':scope>[data-piece="tree"]')):[];var ref=svg&&svg.querySelector('#gSil_h .sil_h[data-night="#2e2418"]');
+if(!svg||!trees.length||!ref){if(++tries<200)setTimeout(go,50);return;}
+if(svg.querySelector('.canopy-fill'))return;
+var rd=hex(ref.getAttribute('data-day')),rn=hex(ref.getAttribute('data-night')),fills=[];
+trees.forEach(function(tr){var c=tr.querySelector('[data-piece="tree_canopy"]');if(!c)return;var p=document.createElementNS(NS,'path');p.setAttribute('class','canopy-fill');p.setAttribute('d',c.getAttribute('d'));p.setAttribute('style','stroke:none;pointer-events:none;fill-opacity:0');tr.insertBefore(p,tr.firstChild);fills.push({src:c,p:p});});
+var lastT=-1,lastV={};
+function tick(){var cur=rgb(ref.style.fill||getComputedStyle(ref).fill),t=0;
+ if(cur){var num=0,den=0;for(var i=0;i<3;i++){var d=rn[i]-rd[i];num+=(cur[i]-rd[i])*d;den+=d*d;}t=Math.max(0,Math.min(1,den?num/den:0));}
+ if(Math.abs(t-lastT)>0.002){lastT=t;var col='rgb('+[0,1,2].map(function(i){return Math.round(DAY[i]+(NIGHT[i]-DAY[i])*t);}).join(',')+')';fills.forEach(function(f){f.p.style.fill=col;});}
+ fills.forEach(function(f,i){var s=f.src.style,v=1;if(s.opacity==='0')v=0;else{var da=parseFloat(s.strokeDasharray),off=parseFloat(s.strokeDashoffset);if(da>0&&!isNaN(off))v=Math.max(0,Math.min(1,1-Math.abs(off)/da));}
+  v=String(Math.round(v*100)/100);if(lastV[i]!==v){lastV[i]=v;f.p.style.fillOpacity=v;}});
+ requestAnimationFrame(tick);}
+tick();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
 </body>
 </html>
